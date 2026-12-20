@@ -358,3 +358,23 @@ form.contact{display:grid;gap:16px}
 .card>.spot{z-index:0}
 .card>:not(.spot):not(.arrow){position:relative;z-index:1}
 .site-footer .socials{margin-top:20px}
+
+/* ---------- Hero photo: 4:5 rounded frame ---------- */
+.portrait-frame{position:relative;width:min(390px,76vw);aspect-ratio:4/5;margin:20px auto}
+.portrait-frame::before{content:"";position:absolute;inset:-3px;border-radius:32px;background:conic-gradient(from var(--a,0deg),var(--gold),var(--sage),var(--violet),var(--gold));
+  animation:frameSpin 8s linear infinite;z-index:0}
+.portrait-frame::after{content:"";position:absolute;inset:18px -18px -18px 18px;border-radius:32px;border:1px solid var(--line);z-index:-1}
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes frameSpin{to{--a:360deg}}
+.portrait-frame img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:50% 40%;border-radius:30px;box-shadow:var(--shadow)}
+.portrait-frame .frame-cap{position:absolute;z-index:2;left:16px;bottom:16px;padding:7px 12px;border-radius:12px;background:rgba(10,14,28,.6);backdrop-filter:blur(8px);color:#fff;font-size:.78rem;font-weight:500}
+.portrait-frame .frame-cap i{color:var(--gold);margin-right:4px}
+.portrait-frame .chip{position:absolute;z-index:3;padding:10px 16px;border-radius:14px;background:color-mix(in srgb,var(--bg-2) 88%,transparent);backdrop-filter:blur(10px);
+  border:1px solid var(--line);font-size:.86rem;font-weight:600;white-space:nowrap;box-shadow:var(--shadow);display:flex;gap:9px;align-items:center;animation:bob 6s ease-in-out infinite}
+.portrait-frame .chip i{color:var(--gold)}
+.portrait-frame .c1{top:9%;left:-22%}
+.portrait-frame .c2{top:46%;right:-16%;animation-delay:-2s}
+.portrait-frame .c3{bottom:16%;left:-18%;animation-delay:-4s}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@media (max-width:960px){.portrait-frame .c1{left:-10%}.portrait-frame .c2{right:-8%}.portrait-frame .c3{left:-8%}}
+@media (max-width:520px){.portrait-frame .chip{font-size:.72rem;padding:7px 11px}.portrait-frame .c1{left:-6%}.portrait-frame .c2{right:-5%}.portrait-frame .c3{left:-5%}.portrait-frame::after{display:none}}
